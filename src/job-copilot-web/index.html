@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Job Copilot</title>
+<style>body{font-family:system-ui;max-width:800px;margin:40px auto;padding:0 16px}textarea,input{width:100%;padding:10px;margin:6px 0}button{background:#2563eb;color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}#out{white-space:pre-wrap;background:#f3f4f6;padding:16px;border-radius:8px;margin-top:16px}</style></head>
+<body><h1>Job Copilot</h1><p>Paste a JD, enter your skills, get an honest fit score.</p>
+<textarea id="jd" rows="8" placeholder="Paste job description"></textarea>
+<input id="skills" value="C#, ASP.NET Core, Angular, React, Azure, PostgreSQL, Docker, Kubernetes">
+<button onclick="score()">Check fit</button><div id="out"></div>
+<script>
+function score(){const jd=document.getElementById('jd').value.toLowerCase();
+const skills=document.getElementById('skills').value.split(',').map(s=>s.trim()).filter(Boolean);
+const matched=skills.filter(s=>jd.includes(s.toLowerCase()));
+const missing=skills.filter(s=>!matched.includes(s));
+const pct=skills.length?Math.round(matched.length/skills.length*100):0;
+document.getElementById('out').textContent=`Fit: ${pct}%\nMatched: ${matched.join(', ')||'none'}\nNot in JD: ${missing.join(', ')||'none'}`;}
+</script></body></html>

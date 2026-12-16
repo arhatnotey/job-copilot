@@ -9,6 +9,7 @@ ASP.NET Core 8 | Angular 17 | PostgreSQL | Gemini API | Docker | GitHub Actions
 - Missing-keyword report + honest gap list (no fake skills)
 - Tailored bullet suggestions from your real projects
 - Cover note generator
+## Status: v0.1 runnable demo (web UI + .NET API)
 ## Run locally
 docker compose up --build
 API: http://localhost:5001/swagger  Web: http://localhost:4201
